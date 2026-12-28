@@ -1,34 +1,123 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>JualPS.id - Top Up RBX, Gamepass & Jual PS Terpercaya</title>
-  <style>
-    body { font-family: Arial, sans-serif; background: #f0f4f8; color: #001f3f; margin: 0; padding: 20px; text-align: center; }
-    h1 { color: #001f3f; }
-    .banner { background: #001f3f; color: white; padding: 40px 20px; border-radius: 10px; }
-    .btn { background: #001f3f; color: white; padding: 15px 30px; border-radius: 8px; text-decoration: none; font-size: 18px; display: inline-block; margin: 10px; }
-    .wa-btn { background: #25D366; }
-    .product { background: white; border: 1px solid #ccc; border-radius: 10px; padding: 15px; margin: 20px auto; max-width: 400px; }
-  </style>
-</head>
-<body>
-
-<div class="banner">
-  <h1>SELAMAT DATANG DI JUALPS.ID</h1>
-  <p>Tempat Top Up RBX, Gamepass, dan Joki Terpercaya. Yuk mulai!</p>
-  <a href="https://wa.me/qr/CWG6E6SCBP75M1?text=Halo%20admin,%20mau%20tanya%20produk" class="btn wa-btn">Chat Admin via WA 🟢</a>
-</div>
-
-<div class="product">
-  <h2>Luxury Rod Crate 🛒</h2>
-  <p>Harga: Rp 10.395 | Stok: Banyak</p>
-  <input type="text" placeholder="Username Roblox kamu" style="width:90%; padding:10px; margin:10px 0;">
-  <a href="https://wa.me/qr/CWG6E6SCBP75M1?text=Halo%20min,%20mau%20beli%20Luxury%20Rod%20Crate%20Rp10.395.%20Username:%20[isi]" class="btn wa-btn">Pesan via WA</a>
-</div>
-
-<p style="margin-top:30px; font-size:14px;">Platform independen, tidak berafiliasi dengan Roblox.</p>
-
-</body>
-</html>
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WARBLOX Testimonial Protector</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4f5;color:#191919;font:15px system-ui,Arial}header{background:#171717;color:white;padding:20px}header b{font-size:22px;letter-spacing:1px}header span{color:#ff5965}.wrap{max-width:1100px;margin:auto}main{max-width:1100px;margin:20px auto;padding:0 12px;display:grid;grid-template-columns:330px 1fr;gap:16px}.panel{background:white;border:1px solid #e5e5e5;border-radius:14px;padding:17px;box-shadow:0 4px 15px #00000008}h2{font-size:16px;margin:0 0 14px}.field{margin:13px 0}label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}input[type=file]{width:100%;font-size:12px}input[type=range]{width:100%;accent-color:#d92332}input[type=text],select{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;background:white}.row{display:flex;justify-content:space-between;gap:8px}.muted,.help{font-size:12px;color:#777}.help{margin-top:5px}.btn{border:0;border-radius:9px;padding:11px;font-weight:750;cursor:pointer}.primary{background:#d92332;color:white;width:100%}.soft{background:#eee;color:#222}.red{background:#fff0f1;color:#a71925}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.canvasbox{min-height:350px;border:1px dashed #ccc;border-radius:10px;background:repeating-conic-gradient(#f2f2f2 0 25%,white 0 50%) 50%/20px 20px;display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden}canvas{max-width:100%;max-height:72vh;display:block;touch-action:none;cursor:crosshair}.empty{text-align:center;color:#888;padding:45px 15px}.note{margin-top:13px;background:#fff8e8;border:1px solid #f0dfb4;border-radius:9px;padding:10px;font-size:12px;color:#6d531c}.status{font-size:12px;color:#666;margin-top:10px;min-height:18px}hr{border:0;border-top:1px solid #eee;margin:17px 0}@media(max-width:780px){main{grid-template-columns:1fr}.preview{order:-1}.canvasbox{min-height:230px}}
+</style>
+<header><div class="wrap"><b>WARBLOX <span>TESTIMONIAL PROTECTOR</span></b><div class="muted" style="color:#ccc">Sensor identitas pengirim dan tambahkan watermark toko.</div></div></header>
+<main><section class="panel">
+<h2>1. Masukkan gambar</h2>
+<div class="field"><label>Screenshot testimoni</label><input id="photo" type="file" accept="image/*"><div class="help">Pilih foto atau screenshot testimoni asli.</div></div>
+<div class="field"><label>Logo toko (opsional)</label><input id="logo" type="file" accept="image/*"><div class="help">Logo PNG transparan paling disarankan.</div></div>
+<hr><h2>2. Sensor nama pengirim</h2>
+<div class="field"><label>Metode sensor</label><select id="mode"><option value="blur">Blur / buram</option><option value="pixel">Pixelate</option><option value="solid">Tutup warna gelap</option></select></div>
+<div class="field"><div class="row"><label>Kekuatan sensor</label><span class="muted" id="sv">18</span></div><input id="strength" type="range" min="4" max="40" value="18"><div class="help">Setelah gambar tampil, tarik kotak tepat di atas nama pengirim.</div></div>
+<div class="actions"><button class="btn soft" id="undo">Batalkan terakhir</button><button class="btn red" id="clear">Hapus semua sensor</button></div>
+<hr><h2>3. Watermark logo</h2>
+<div class="field"><label>Gaya watermark</label><select id="wmstyle"><option value="tile">Pola berulang diagonal (disarankan)</option><option value="single">Satu watermark</option></select></div>
+<div class="field"><div class="row"><label>Transparansi</label><span class="muted" id="ov">22%</span></div><input id="opacity" type="range" min="5" max="70" value="22"></div>
+<div class="field"><div class="row"><label>Ukuran tulisan / logo</label><span class="muted" id="zv">18%</span></div><input id="size" type="range" min="8" max="35" value="18"></div>
+<div class="field"><div class="row"><label>Jarak antar watermark</label><span class="muted" id="dv">1.0×</span></div><input id="density" type="range" min="6" max="18" value="10"></div>
+<div class="field"><label>Sudut watermark</label><select id="angle"><option value="-35">Diagonal naik (-35°)</option><option value="-25">Diagonal ringan (-25°)</option><option value="0">Horizontal (0°)</option><option value="25">Diagonal turun (25°)</option></select></div>
+<div class="field"><label>Teks watermark</label><input id="marktext" type="text" value="WARBLOX • YUSAN STORE" placeholder="WARBLOX • YUSAN STORE"></div>
+<button class="btn primary" id="download">Download hasil PNG</button>
+<div class="status" id="status">Belum ada gambar.</div>
+<div class="note"><b>Catatan:</b> Sensor juga foto profil, nomor telepon, atau detail pribadi lain bila terlihat. Watermark membantu atribusi, tetapi tidak menjamin gambar tidak dapat disalin. Jangan mengubah isi atau konteks testimoni.</div>
+</section>
+<section class="panel preview"><div class="row" style="align-items:center;margin-bottom:12px"><h2 style="margin:0">Pratinjau hasil</h2><span class="muted" id="dims">Belum ada gambar</span></div><div class="canvasbox"><div class="empty" id="empty">Upload screenshot untuk mulai.<br><br>Tarik kotak pada bagian nama untuk menyensor.</div><canvas id="c" hidden></canvas></div><div class="help" style="margin-top:9px">Hasil sensor dan watermark akan ikut tersimpan saat diunduh.</div></section></main>
+<script>
+const $=id=>document.getElementById(id),c=$('c'),ctx=c.getContext('2d');let base=null,logo=null,masks=[],drawing=false,start=null,draft=null;
+function load(file,cb){if(!file)return;let u=URL.createObjectURL(file),im=new Image();im.onload=()=>{cb(im);URL.revokeObjectURL(u)};im.onerror=()=>{URL.revokeObjectURL(u);$('status').textContent='Gambar gagal dibaca.'};im.src=u}
+$('photo').onchange=e=>load(e.target.files[0],im=>{base=im;c.width=im.naturalWidth;c.height=im.naturalHeight;masks=[];c.hidden=false;$('empty').hidden=true;$('dims').textContent=c.width+' × '+c.height+' px';$('status').textContent='Gambar siap. Tarik kotak di atas nama pengirim.';render()});
+$('logo').onchange=e=>load(e.target.files[0],im=>{logo=im;$('status').textContent='Logo dimuat.';render()});
+function point(e){let r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height}}
+c.onpointerdown=e=>{if(!base)return;c.setPointerCapture(e.pointerId);drawing=true;start=point(e);draft={x:start.x,y:start.y,w:0,h:0};render()};
+c.onpointermove=e=>{if(!drawing)return;let p=point(e);draft={x:Math.min(start.x,p.x),y:Math.min(start.y,p.y),w:Math.abs(p.x-start.x),h:Math.abs(p.y-start.y)};render()};
+c.onpointerup=()=>{if(!drawing)return;drawing=false;if(draft&&draft.w>5&&draft.h>5)masks.push({...draft});draft=null;render()};
+function mask(m){
+ let mode=$('mode').value,n=+$('strength').value;
+ let x=Math.max(0,Math.floor(m.x)),y=Math.max(0,Math.floor(m.y));
+ let w=Math.min(c.width-x,Math.ceil(m.w)),h=Math.min(c.height-y,Math.ceil(m.h));
+ if(w<1||h<1)return;
+ if(mode==='solid'){ctx.fillStyle='#171717';ctx.fillRect(x,y,w,h);return}
+ // Copy the selected area, process it off-canvas, then draw the processed pixels
+ // directly onto the main canvas. This avoids the old blur being overwritten.
+ let src=document.createElement('canvas');src.width=w;src.height=h;
+ let sctx=src.getContext('2d');sctx.drawImage(c,x,y,w,h,0,0,w,h);
+ let out=document.createElement('canvas');out.width=w;out.height=h;
+ let octx=out.getContext('2d');
+ if(mode==='pixel'){
+   let scale=Math.max(3,Math.round(n));
+   let tiny=document.createElement('canvas');
+   tiny.width=Math.max(1,Math.ceil(w/scale));tiny.height=Math.max(1,Math.ceil(h/scale));
+   let q=tiny.getContext('2d');q.imageSmoothingEnabled=false;
+   q.drawImage(src,0,0,tiny.width,tiny.height);
+   octx.imageSmoothingEnabled=false;octx.drawImage(tiny,0,0,w,h);
+ } else {
+   // Multi-pass blur gives a stronger, more reliable privacy blur.
+   const blur=Math.max(8,n*1.6);
+   octx.filter=`blur(${blur}px)`;
+   octx.drawImage(src,0,0);
+   octx.filter='none';
+   octx.drawImage(src,0,0); // redraw is avoided below; preserve the blurred pixels instead
+   // Rebuild the output using a downsample/upscale blur to ensure the text is unreadable.
+   let small=document.createElement('canvas');
+   const factor=Math.max(5,Math.round(n/2));
+   small.width=Math.max(1,Math.ceil(w/factor));small.height=Math.max(1,Math.ceil(h/factor));
+   let q=small.getContext('2d');q.drawImage(src,0,0,small.width,small.height);
+   octx.clearRect(0,0,w,h);octx.imageSmoothingEnabled=true;
+   octx.filter=`blur(${Math.max(2,n/5)}px)`;
+   octx.drawImage(small,0,0,w,h);
+   octx.filter='none';
+ }
+ ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.drawImage(out,x,y);ctx.restore();
+}
+function watermark(){
+ const opacity=+$('opacity').value/100;
+ const size=+$('size').value/100;
+ const text=$('marktext').value.trim() || 'WARBLOX • YUSAN STORE';
+ const style=$('wmstyle').value;
+ const angle=+$('angle').value*Math.PI/180;
+ const margin=Math.max(16,c.width*.02);
+ ctx.save();ctx.globalAlpha=opacity;
+ if(style==='tile'){
+   // Repeat watermark across the entire canvas on a diagonal grid.
+   const fontSize=Math.max(15,c.width*size*.19);
+   ctx.font=`600 ${fontSize}px Arial, sans-serif`;
+   ctx.textAlign='center';ctx.textBaseline='middle';
+   const metrics=ctx.measureText(text);
+   const cellW=Math.max(metrics.width+fontSize*2,c.width*(+$('density').value/10)*.20);
+   const cellH=Math.max(fontSize*3,c.height*(+$('density').value/10)*.075);
+   const diag=Math.sqrt(c.width*c.width+c.height*c.height);
+   ctx.translate(c.width/2,c.height/2);ctx.rotate(angle);
+   ctx.fillStyle='#252525';
+   // Extend beyond edges so no blank corners remain after rotation.
+   for(let yy=-diag;yy<=diag;yy+=cellH){
+     const row=Math.round((yy+diag)/cellH);
+     const offset=(row%2)*(cellW/2);
+     for(let xx=-diag;xx<=diag;xx+=cellW){
+       const px=xx+offset;
+       ctx.fillText(text,px,yy);
+       if(logo){
+         const logoH=fontSize*.95,logoW=logoH*(logo.naturalWidth/logo.naturalHeight);
+         ctx.drawImage(logo,px-metrics.width/2-logoW-fontSize*.35,yy-logoH/2,logoW,logoH);
+       }
+     }
+   }
+ }else{
+   const maxW=c.width*size;
+   let mw=maxW,mh=0;
+   if(logo){const ratio=logo.naturalHeight/logo.naturalWidth;mh=mw*ratio;if(mh>c.height*.3){mh=c.height*.3;mw=mh/ratio}}
+   let x=c.width-margin-mw,y=c.height-margin-mh;
+   if(logo)ctx.drawImage(logo,x,y,mw,mh);
+   ctx.font=`bold ${Math.max(18,c.width*.026)}px Arial`;
+   ctx.textAlign='right';ctx.textBaseline='bottom';
+   ctx.lineWidth=Math.max(3,c.width*.004);ctx.strokeStyle='#fff';
+   ctx.strokeText(text,c.width-margin,c.height-margin);
+   ctx.fillStyle='#222';ctx.fillText(text,c.width-margin,c.height-margin);
+ }
+ ctx.restore();
+}
+function render(){if(!base)return;ctx.clearRect(0,0,c.width,c.height);ctx.drawImage(base,0,0);masks.forEach(mask);if(draft){ctx.save();ctx.strokeStyle='#e21e32';ctx.lineWidth=Math.max(3,c.width*.003);ctx.setLineDash([12,8]);ctx.fillStyle='rgba(220,30,50,.16)';ctx.fillRect(draft.x,draft.y,draft.w,draft.h);ctx.strokeRect(draft.x,draft.y,draft.w,draft.h);ctx.restore()}watermark()}
+['mode','strength','opacity','size','density','angle','wmstyle','marktext'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='strength')$('sv').textContent=$(id).value;if(id==='opacity')$('ov').textContent=$(id).value+'%';if(id==='size')$('zv').textContent=$(id).value+'%';if(id==='density')$('dv').textContent=(+$('density').value/10).toFixed(1)+'×';render()}));
+$('undo').onclick=()=>{masks.pop();render()};$('clear').onclick=()=>{masks=[];render()};
+$('download').onclick=()=>{if(!base){$('status').textContent='Upload gambar terlebih dahulu.';return}render();c.toBlob(b=>{if(!b)return;let a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download='WARBLOX-testimoni.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);$('status').textContent='PNG siap diunduh.'},'image/png')};
+</script></html>
