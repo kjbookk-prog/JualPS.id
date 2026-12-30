@@ -1,9 +1,10 @@
-<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WARBLOX Testimonial Protector</title>
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WARBLOX Tools — YUSAN Store</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f4f5;color:#191919;font:15px system-ui,Arial}header{background:#171717;color:white;padding:20px}header b{font-size:22px;letter-spacing:1px}header span{color:#ff5965}.wrap{max-width:1100px;margin:auto}main{max-width:1100px;margin:20px auto;padding:0 12px;display:grid;grid-template-columns:330px 1fr;gap:16px}.panel{background:white;border:1px solid #e5e5e5;border-radius:14px;padding:17px;box-shadow:0 4px 15px #00000008}h2{font-size:16px;margin:0 0 14px}.field{margin:13px 0}label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}input[type=file]{width:100%;font-size:12px}input[type=range]{width:100%;accent-color:#d92332}input[type=text],select{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;background:white}.row{display:flex;justify-content:space-between;gap:8px}.muted,.help{font-size:12px;color:#777}.help{margin-top:5px}.btn{border:0;border-radius:9px;padding:11px;font-weight:750;cursor:pointer}.primary{background:#d92332;color:white;width:100%}.soft{background:#eee;color:#222}.red{background:#fff0f1;color:#a71925}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.canvasbox{min-height:350px;border:1px dashed #ccc;border-radius:10px;background:repeating-conic-gradient(#f2f2f2 0 25%,white 0 50%) 50%/20px 20px;display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden}canvas{max-width:100%;max-height:72vh;display:block;touch-action:none;cursor:crosshair}.empty{text-align:center;color:#888;padding:45px 15px}.note{margin-top:13px;background:#fff8e8;border:1px solid #f0dfb4;border-radius:9px;padding:10px;font-size:12px;color:#6d531c}.status{font-size:12px;color:#666;margin-top:10px;min-height:18px}hr{border:0;border-top:1px solid #eee;margin:17px 0}@media(max-width:780px){main{grid-template-columns:1fr}.preview{order:-1}.canvasbox{min-height:230px}}
 </style>
-<header><div class="wrap"><b>WARBLOX <span>TESTIMONIAL PROTECTOR</span></b><div class="muted" style="color:#ccc">Sensor identitas pengirim dan tambahkan watermark toko.</div></div></header>
-<main><section class="panel">
+<header><div class="wrap"><b>WARBLOX <span>TOOLS</span></b><div class="muted" style="color:#ccc">Pusat alat bantu operasional WARBLOX & YUSAN Store.</div>
+<nav class="toolnav"><button class="tooltab active" data-tab="protector">Testimonial Protector</button><button class="tooltab" data-tab="invoiceApp">Invoice Generator</button></nav></div></header>
+<main id="protector"><section class="panel">
 <h2>1. Masukkan gambar</h2>
 <div class="field"><label>Screenshot testimoni</label><input id="photo" type="file" accept="image/*"><div class="help">Pilih foto atau screenshot testimoni asli.</div></div>
 <div class="field"><label>Logo toko (opsional)</label><input id="logo" type="file" accept="image/*"><div class="help">Logo PNG transparan paling disarankan.</div></div>
@@ -23,6 +24,118 @@
 <div class="note"><b>Catatan:</b> Sensor juga foto profil, nomor telepon, atau detail pribadi lain bila terlihat. Watermark membantu atribusi, tetapi tidak menjamin gambar tidak dapat disalin. Jangan mengubah isi atau konteks testimoni.</div>
 </section>
 <section class="panel preview"><div class="row" style="align-items:center;margin-bottom:12px"><h2 style="margin:0">Pratinjau hasil</h2><span class="muted" id="dims">Belum ada gambar</span></div><div class="canvasbox"><div class="empty" id="empty">Upload screenshot untuk mulai.<br><br>Tarik kotak pada bagian nama untuk menyensor.</div><canvas id="c" hidden></canvas></div><div class="help" style="margin-top:9px">Hasil sensor dan watermark akan ikut tersimpan saat diunduh.</div></section></main>
+
+<section id="invoiceApp" class="invoice-app" hidden>
+  <div class="invoice-wrap">
+    <h1>Yusan Store</h1>
+    <p>Generator invoice singkat dan form pelanggan.</p>
+    <div class="invoice-grid">
+      <section class="invoice-card">
+        <h2>Detail transaksi</h2>
+        <label>Nomor transaksi</label><input id="iv-trx" value="TRX-WRBX-000">
+        <label>Username (USN)</label><input id="iv-usn" placeholder="Username Roblox">
+        <label>No. telepon</label><input id="iv-phone" placeholder="Nomor telepon">
+        <label>Jumlah Robux</label><input id="iv-robux" placeholder="Contoh: 400 Robux">
+        <label>Total pembayaran</label><input id="iv-total" placeholder="Contoh: Rp25.000">
+        <label>Tanggal transaksi</label><input id="iv-date" placeholder="Tanggal transaksi">
+        <label class="iv-check"><input type="checkbox" id="iv-mask" checked> Sensor USN & nomor telepon</label>
+        <div class="iv-hint">Contoh: Hafidz123 → Ha***23</div>
+      </section>
+      <section class="invoice-card">
+        <h2>Preview invoice</h2>
+        <div class="iv-preview" id="iv-invoice"></div>
+        <button class="iv-btn" data-copy="invoice">Salin invoice</button>
+        <button class="iv-btn secondary" id="iv-download">Unduh TXT</button>
+        <div class="iv-msg" id="iv-invoiceMsg"></div>
+      </section>
+      <section class="invoice-card">
+        <h2>Form testimoni</h2>
+        <label>Pendapat</label><input id="iv-opinion" placeholder="Opsional">
+        <label>Saran</label><input id="iv-suggestion" placeholder="Opsional">
+        <label>Rating (1–10)</label><input id="iv-rating" type="number" min="1" max="10" placeholder="Contoh: 10">
+        <button class="iv-btn" data-copy="testimonial">Salin form testimoni</button>
+        <div class="iv-msg" id="iv-testimonialMsg"></div>
+      </section>
+      <section class="invoice-card">
+        <h2>Form pembelian WARBLOX</h2>
+        <label>Username (USN)</label><input id="iv-orderUsn">
+        <label>Jumlah Robux</label><input id="iv-orderRobux">
+        <label>Kode promo</label><input id="iv-promo" placeholder="Jika ada">
+        <button class="iv-btn" data-copy="purchase">Salin form pembelian</button>
+        <div class="iv-msg" id="iv-purchaseMsg"></div>
+      </section>
+      <section class="invoice-card wide">
+        <h2>Ketentuan pembelian</h2>
+        <div class="iv-preview" id="iv-terms"></div>
+        <button class="iv-btn" data-copy="terms">Salin ketentuan</button>
+        <div class="iv-msg" id="iv-termsMsg"></div>
+      </section>
+    </div>
+  </div>
+</section>
+<style>
+.toolnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tooltab{border:1px solid #555;background:#292929;color:#eee;padding:9px 13px;border-radius:9px;font-weight:700;cursor:pointer}
+.tooltab.active{background:#d92332;border-color:#d92332;color:#fff}
+.invoice-app{padding:20px 14px 40px;background:#f3f5f6;color:#17212b;min-height:75vh}
+.invoice-wrap{max-width:800px;margin:0 auto}
+.invoice-wrap h1{margin:0;font-size:25px}.invoice-wrap>p{color:#687580;font-size:13px;margin:4px 0 16px}
+.invoice-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.invoice-card{background:#fff;border:1px solid #e1e6e9;border-radius:13px;padding:16px;min-width:0}
+.invoice-card.wide{grid-column:1/-1}
+.invoice-card h2{font-size:16px;margin:0 0 12px}
+.invoice-card label{display:block;font-size:12px;font-weight:650;margin:9px 0 4px;color:#17212b}
+.invoice-card input:not([type=checkbox]){width:100%;padding:10px;border:1px solid #d5dde2;border-radius:8px;font:inherit;background:white;color:#17212b}
+.invoice-card .iv-check{display:flex;gap:8px;align-items:center;color:#687580}
+.invoice-card .iv-check input{width:auto}
+.iv-preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#f8fafb;border:1px solid #e1e6e9;border-radius:8px;padding:12px;font:13px/1.5 monospace;color:#17212b;min-height:70px}
+.iv-btn{border:0;border-radius:8px;padding:10px 13px;margin:10px 6px 0 0;background:#216b59;color:white;font-weight:650;cursor:pointer}
+.iv-btn.secondary{background:#edf1f4;color:#263440}
+.iv-msg,.iv-hint{font-size:12px;color:#216b59;margin-top:7px}
+@media(max-width:650px){.invoice-grid{grid-template-columns:1fr}.invoice-card.wide{grid-column:auto}}
+</style>
+<script>
+(function(){
+ const $=id=>document.getElementById('iv-'+id);
+ const channel='https://whatsapp.com/channel/0029VbEhl1gBVJkvQfephY2c';
+ const security='https://www.roblox.com/my/account#!/security';
+ const v=id=>$(id).value.trim();
+ function masked(id){
+   let s=v(id)||'-';
+   if(!$('mask').checked)return s;
+   return s.length>4?s.slice(0,2)+'***'+s.slice(-2):'*'.repeat(s.length);
+ }
+ let templates={};
+ function build(){
+   const invoice=`🧾 *INVOICE YUSAN STORE*\\n\\nNo. Transaksi: ${v('trx')||'TRX-WRBX-000'}\\nUSN: ${masked('usn')}\\nNo. Telepon: ${masked('phone')}\\nJumlah Robux: ${v('robux')||'-'}\\nTotal: ${v('total')||'-'}\\nTanggal: ${v('date')||'-'}\\nStatus: ✅ LUNAS\\n\\n⭐ *TESTIMONI*\\nPendapat: ${v('opinion')||'-'}\\nSaran: ${v('suggestion')||'-'}\\nRating: ${v('rating')?v('rating')+'/10':'-'}\\n\\n📢 Saluran testimoni:\\n${channel}\\n\\nTerima kasih telah berbelanja di *YUSAN STORE*!`;
+   const testimonial=`⭐ *TESTIMONI YUSAN STORE*\\nPendapat: ${v('opinion')||'-'}\\nSaran: ${v('suggestion')||'-'}\\nRating: ${v('rating')?v('rating')+'/10':'-'}\\n\\nTerima kasih atas kepercayaannya!`;
+   const purchase=`🛒 *FORM PEMBELIAN WARBLOX*\\nUSN: ${v('orderUsn')||''}\\nJumlah Robux: ${v('orderRobux')||''}\\nKode promo: ${v('promo')||'-'}`;
+   const terms=`⚠️ *KETENTUAN PEMBELIAN*\\n1. Pembelian berarti menyetujui ketentuan yang berlaku.\\n2. Tidak ada refund untuk kesalahan data akibat kelalaian pembeli.\\n3. Wajib mengaktifkan 2-Step Verification (2SV): ${security}\\n4. Akun wajib berusia 18+.\\n5. Periksa kembali data sebelum membayar.`;
+   templates={invoice,testimonial,purchase,terms};
+   $('invoice').textContent=invoice;$('terms').textContent=terms;
+ }
+ async function copy(k){
+   build();const t=templates[k];
+   try{await navigator.clipboard.writeText(t)}
+   catch(e){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove()}
+   $(k+'Msg').textContent='✓ Berhasil disalin.';
+ }
+ function downloadInvoice(){
+   build();const b=new Blob([templates.invoice],{type:'text/plain;charset=utf-8'});
+   const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download='invoice-yusan-store.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1200);
+ }
+ ['trx','usn','phone','robux','total','date','mask','opinion','suggestion','rating','orderUsn','orderRobux','promo'].forEach(id=>$(id).addEventListener('input',build));
+ document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',()=>copy(btn.dataset.copy)));
+ $('download').onclick=downloadInvoice;
+ build();
+})();
+document.querySelectorAll('.tooltab').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.tooltab').forEach(b=>b.classList.toggle('active',b===btn));
+ document.getElementById('protector').hidden=btn.dataset.tab!=='protector';
+ document.getElementById('invoiceApp').hidden=btn.dataset.tab!=='invoiceApp';
+}));
+</script>
+
 <script>
 const $=id=>document.getElementById(id),c=$('c'),ctx=c.getContext('2d');let base=null,logo=null,masks=[],drawing=false,start=null,draft=null;
 function load(file,cb){if(!file)return;let u=URL.createObjectURL(file),im=new Image();im.onload=()=>{cb(im);URL.revokeObjectURL(u)};im.onerror=()=>{URL.revokeObjectURL(u);$('status').textContent='Gambar gagal dibaca.'};im.src=u}
