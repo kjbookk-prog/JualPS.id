@@ -14,7 +14,7 @@
 <div class="actions"><button class="btn soft" id="undo">Batalkan terakhir</button><button class="btn red" id="clear">Hapus semua sensor</button></div>
 <hr><h2>3. Watermark logo</h2>
 <div class="field"><label>Gaya watermark</label><select id="wmstyle"><option value="tile">Pola berulang diagonal (disarankan)</option><option value="single">Satu watermark</option></select></div>
-<div class="field"><div class="row"><label>Transparansi</label><span class="muted" id="ov">22%</span></div><input id="opacity" type="range" min="5" max="70" value="22"></div>
+<div class="field"><div class="row"><label>Transparansi</label><span class="muted" id="ov">42%</span></div><input id="opacity" type="range" min="15" max="85" value="42"></div>
 <div class="field"><div class="row"><label>Ukuran tulisan / logo</label><span class="muted" id="zv">18%</span></div><input id="size" type="range" min="8" max="35" value="18"></div>
 <div class="field"><div class="row"><label>Jarak antar watermark</label><span class="muted" id="dv">1.0×</span></div><input id="density" type="range" min="6" max="18" value="10"></div>
 <div class="field"><label>Sudut watermark</label><select id="angle"><option value="-35">Diagonal naik (-35°)</option><option value="-25">Diagonal ringan (-25°)</option><option value="0">Horizontal (0°)</option><option value="25">Diagonal turun (25°)</option></select></div>
@@ -36,7 +36,11 @@
         <label>Username (USN)</label><input id="iv-usn" placeholder="Username Roblox">
         <label>No. telepon</label><input id="iv-phone" placeholder="Nomor telepon">
         <label>Jumlah Robux</label><input id="iv-robux" placeholder="Contoh: 400 Robux">
-        <label>Total pembayaran</label><input id="iv-total" placeholder="Contoh: Rp25.000">
+        <label>Total pembayaran</label><input id="iv-total" inputmode="numeric" placeholder="Contoh: 25.000">
+        <label>Kode voucher (opsional)</label><input id="iv-voucher" placeholder="Masukkan kode voucher">
+        <label>Benefit voucher</label><select id="iv-voucherType"><option value="none">Tidak ada voucher</option><option value="discount">Potongan harga</option><option value="bonus">Bonus Robux gratis</option></select>
+        <label id="iv-voucherValueLabel">Nilai benefit</label><input id="iv-voucherValue" inputmode="numeric" placeholder="Nominal potongan / jumlah Robux gratis">
+        <div class="iv-hint">Kode voucher di invoice akan disamarkan pada bagian depannya.</div>
         <label>Tanggal transaksi</label><input id="iv-date" placeholder="Tanggal transaksi">
         <label class="iv-check"><input type="checkbox" id="iv-mask" checked> Sensor USN & nomor telepon</label>
         <div class="iv-hint">Contoh: Hafidz123 → Ha***23</div>
@@ -98,6 +102,7 @@
 (function(){
  const $=id=>document.getElementById('iv-'+id);
  const channel='https://whatsapp.com/channel/0029VbEhl1gBVJkvQfephY2c';
+ const website='https://warblox.vercel.app/';
  const security='https://www.roblox.com/my/account#!/security';
  const v=id=>$(id).value.trim();
  function masked(id){
@@ -105,9 +110,32 @@
    if(!$('mask').checked)return s;
    return s.length>4?s.slice(0,2)+'***'+s.slice(-2):'*'.repeat(s.length);
  }
+ function rupiah(raw){
+   const digits=String(raw||'').replace(/[^0-9]/g,'');
+   return digits ? 'Rp'+Number(digits).toLocaleString('id-ID') : '-';
+ }
+ function maskedVoucher(){
+   const code=v('voucher').replace(/\s+/g,'');
+   if(!code)return '-';
+   if(code.length<=3)return '*'.repeat(code.length);
+   return '*'.repeat(Math.min(4,code.length-3))+code.slice(-3);
+ }
+ function numericValue(raw){return Number(String(raw||'').replace(/[^0-9]/g,''))||0;}
+ function voucherInfo(){
+   const type=v('voucherType'), value=v('voucherValue');
+   if(!v('voucher') || type==='none' || !value)return '';
+   if(type==='discount')return `Potongan voucher: -${rupiah(value)}`;
+   const amount=numericValue(value);
+   return `Bonus Robux: +${amount||value} (gratis)`;
+ }
+ function finalTotal(){
+   const subtotal=numericValue(v('total'));
+   const discount=v('voucher') && v('voucherType')==='discount' ? numericValue(v('voucherValue')) : 0;
+   return Math.max(0,subtotal-discount);
+ }
  let templates={};
  function build(){
-   const invoice=`🧾 *INVOICE YUSAN STORE*\n\nNo. Transaksi: ${v('trx')||'TRX-WRBX-000'}\nUSN: ${masked('usn')}\nNo. Telepon: ${masked('phone')}\nJumlah Robux: ${v('robux')||'-'}\nTotal: ${v('total')||'-'}\nTanggal: ${v('date')||'-'}\nStatus: ✅ LUNAS\n\n⭐ *TESTIMONI*\nPendapat: ${v('opinion')||'-'}\nSaran: ${v('suggestion')||'-'}\nRating: ${v('rating')?v('rating')+'/10':'-'}\n\n📢 Saluran testimoni:\n${channel}\n\nTerima kasih telah berbelanja di *YUSAN STORE*!`;
+   const invoice=`🧾 *INVOICE YUSAN STORE*\n\nNo. Transaksi: ${v('trx')||'TRX-WRBX-000'}\nUSN: ${masked('usn')}\nNo. Telepon: ${masked('phone')}\nJumlah Robux: ${v('robux')||'-'}\n${v('voucher') && v('voucherType')==='discount' && v('voucherValue')?`Subtotal: ${rupiah(v('total'))}\n`:''}Total: ${rupiah(v('total')?finalTotal():'')}\n${v('voucher')?`Kode voucher: ${maskedVoucher()}\n${voucherInfo()}\n`:''}Tanggal: ${v('date')||'-'}\nStatus: ✅ LUNAS\n\n⭐ *TESTIMONI*\nPendapat: ${v('opinion')||'-'}\nSaran: ${v('suggestion')||'-'}\nRating: ${v('rating')?v('rating')+'/10':'-'}\n\n🌐 Website resmi:\n${website}\n\n📢 Saluran testimoni:\n${channel}\n\nTerima kasih telah berbelanja di *YUSAN STORE*!`;
    const testimonial=`⭐ *TESTIMONI YUSAN STORE*\nPendapat: ${v('opinion')||'-'}\nSaran: ${v('suggestion')||'-'}\nRating: ${v('rating')?v('rating')+'/10':'-'}\n\nTerima kasih atas kepercayaannya!`;
    const purchase=`🛒 *FORM PEMBELIAN WARBLOX*\nUSN: ${v('orderUsn')||''}\nJumlah Robux: ${v('orderRobux')||''}\nKode promo: ${v('promo')||'-'}`;
    const terms=`⚠️ *KETENTUAN PEMBELIAN*\n1. Pembelian berarti menyetujui ketentuan yang berlaku.\n2. Tidak ada refund untuk kesalahan data akibat kelalaian pembeli.\n3. Wajib mengaktifkan 2-Step Verification (2SV): ${security}\n4. Akun wajib berusia 18+.\n5. Periksa kembali data sebelum membayar.`;
@@ -124,9 +152,10 @@
    build();const b=new Blob([templates.invoice],{type:'text/plain;charset=utf-8'});
    const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download='invoice-yusan-store.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1200);
  }
- ['trx','usn','phone','robux','total','date','mask','opinion','suggestion','rating','orderUsn','orderRobux','promo'].forEach(id=>$(id).addEventListener('input',build));
+ ['trx','usn','phone','robux','total','voucher','voucherType','voucherValue','date','mask','opinion','suggestion','rating','orderUsn','orderRobux','promo'].forEach(id=>$(id).addEventListener('input',build));
  document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',()=>copy(btn.dataset.copy)));
  $('download').onclick=downloadInvoice;
+ $('voucherType').addEventListener('change',()=>{ $('voucherValueLabel').textContent=v('voucherType')==='bonus'?'Jumlah Robux gratis':'Nominal potongan'; build(); });
  build();
 })();
 document.querySelectorAll('.tooltab').forEach(btn=>btn.addEventListener('click',()=>{
@@ -201,17 +230,25 @@ function watermark(){
    const cellH=Math.max(fontSize*3,c.height*(+$('density').value/10)*.075);
    const diag=Math.sqrt(c.width*c.width+c.height*c.height);
    ctx.translate(c.width/2,c.height/2);ctx.rotate(angle);
-   ctx.fillStyle='#252525';
+   ctx.fillStyle='#ffffff';
+   ctx.strokeStyle='rgba(0,0,0,.88)';
+   ctx.lineWidth=Math.max(2,fontSize*.11);
+   ctx.lineJoin='round';
+   ctx.shadowColor='rgba(0,0,0,.65)';
+   ctx.shadowBlur=Math.max(2,fontSize*.12);
    // Extend beyond edges so no blank corners remain after rotation.
    for(let yy=-diag;yy<=diag;yy+=cellH){
      const row=Math.round((yy+diag)/cellH);
      const offset=(row%2)*(cellW/2);
      for(let xx=-diag;xx<=diag;xx+=cellW){
        const px=xx+offset;
+       ctx.strokeText(text,px,yy);
        ctx.fillText(text,px,yy);
        if(logo){
          const logoH=fontSize*.95,logoW=logoH*(logo.naturalWidth/logo.naturalHeight);
-         ctx.drawImage(logo,px-metrics.width/2-logoW-fontSize*.35,yy-logoH/2,logoW,logoH);
+         const lx=px-metrics.width/2-logoW-fontSize*.35,ly=yy-logoH/2;
+         ctx.save();ctx.shadowColor='rgba(0,0,0,.8)';ctx.shadowBlur=fontSize*.18;
+         ctx.drawImage(logo,lx,ly,logoW,logoH);ctx.restore();
        }
      }
    }
