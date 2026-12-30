@@ -107,10 +107,10 @@
  }
  let templates={};
  function build(){
-   const invoice=`🧾 *INVOICE YUSAN STORE*\\n\\nNo. Transaksi: ${v('trx')||'TRX-WRBX-000'}\\nUSN: ${masked('usn')}\\nNo. Telepon: ${masked('phone')}\\nJumlah Robux: ${v('robux')||'-'}\\nTotal: ${v('total')||'-'}\\nTanggal: ${v('date')||'-'}\\nStatus: ✅ LUNAS\\n\\n⭐ *TESTIMONI*\\nPendapat: ${v('opinion')||'-'}\\nSaran: ${v('suggestion')||'-'}\\nRating: ${v('rating')?v('rating')+'/10':'-'}\\n\\n📢 Saluran testimoni:\\n${channel}\\n\\nTerima kasih telah berbelanja di *YUSAN STORE*!`;
-   const testimonial=`⭐ *TESTIMONI YUSAN STORE*\\nPendapat: ${v('opinion')||'-'}\\nSaran: ${v('suggestion')||'-'}\\nRating: ${v('rating')?v('rating')+'/10':'-'}\\n\\nTerima kasih atas kepercayaannya!`;
-   const purchase=`🛒 *FORM PEMBELIAN WARBLOX*\\nUSN: ${v('orderUsn')||''}\\nJumlah Robux: ${v('orderRobux')||''}\\nKode promo: ${v('promo')||'-'}`;
-   const terms=`⚠️ *KETENTUAN PEMBELIAN*\\n1. Pembelian berarti menyetujui ketentuan yang berlaku.\\n2. Tidak ada refund untuk kesalahan data akibat kelalaian pembeli.\\n3. Wajib mengaktifkan 2-Step Verification (2SV): ${security}\\n4. Akun wajib berusia 18+.\\n5. Periksa kembali data sebelum membayar.`;
+   const invoice=`🧾 *INVOICE YUSAN STORE*\n\nNo. Transaksi: ${v('trx')||'TRX-WRBX-000'}\nUSN: ${masked('usn')}\nNo. Telepon: ${masked('phone')}\nJumlah Robux: ${v('robux')||'-'}\nTotal: ${v('total')||'-'}\nTanggal: ${v('date')||'-'}\nStatus: ✅ LUNAS\n\n⭐ *TESTIMONI*\nPendapat: ${v('opinion')||'-'}\nSaran: ${v('suggestion')||'-'}\nRating: ${v('rating')?v('rating')+'/10':'-'}\n\n📢 Saluran testimoni:\n${channel}\n\nTerima kasih telah berbelanja di *YUSAN STORE*!`;
+   const testimonial=`⭐ *TESTIMONI YUSAN STORE*\nPendapat: ${v('opinion')||'-'}\nSaran: ${v('suggestion')||'-'}\nRating: ${v('rating')?v('rating')+'/10':'-'}\n\nTerima kasih atas kepercayaannya!`;
+   const purchase=`🛒 *FORM PEMBELIAN WARBLOX*\nUSN: ${v('orderUsn')||''}\nJumlah Robux: ${v('orderRobux')||''}\nKode promo: ${v('promo')||'-'}`;
+   const terms=`⚠️ *KETENTUAN PEMBELIAN*\n1. Pembelian berarti menyetujui ketentuan yang berlaku.\n2. Tidak ada refund untuk kesalahan data akibat kelalaian pembeli.\n3. Wajib mengaktifkan 2-Step Verification (2SV): ${security}\n4. Akun wajib berusia 18+.\n5. Periksa kembali data sebelum membayar.`;
    templates={invoice,testimonial,purchase,terms};
    $('invoice').textContent=invoice;$('terms').textContent=terms;
  }
